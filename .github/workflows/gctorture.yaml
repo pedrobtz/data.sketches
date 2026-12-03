@@ -1,6 +1,6 @@
 # gctorture over the R test suite: a garbage collection at every allocation,
 # so an unprotected SEXP in the cpp11 bridge is collected while still in use.
-# Quick (a coarse step, time-boxed) on pull requests; step 20, the full run,
+# Quick (a coarse step, time-boxed) on pull requests; step 100, the full run,
 # weekly and on demand.
 on:
   pull_request:
@@ -52,7 +52,7 @@ jobs:
             fi
             exit 0
           fi
-          body="Scheduled gctorture at step 20 ended \`$RESULT\` on ${SHA:0:7}: $RUN"
+          body="Scheduled gctorture at step 100 ended \`$RESULT\` on ${SHA:0:7}: $RUN"
           if [ -n "$open" ]; then
             gh issue comment "$open" --repo "$REPO" --body "$body"
           else
