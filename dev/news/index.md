@@ -2,6 +2,10 @@
 
 ## data.sketches (development version)
 
+## data.sketches 0.1.2
+
+CRAN release: 2026-11-18
+
 ### Security
 
 - The bundled Apache DataSketches C++ library is updated from 5.2.0 to

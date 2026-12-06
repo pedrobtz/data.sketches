@@ -87,9 +87,9 @@ argument.
 ``` r
 sketch <- kll_doubles(rnorm(10000))
 sketch$quantile(c(0.25, 0.5, 0.75))
-#> [1] -0.65620821  0.01893082  0.68983003
+#> [1] -0.653888324  0.008662986  0.665358095
 sketch$rank(c(-1, 0, 1))
-#> [1] 0.1517 0.4918 0.8356
+#> [1] 0.1551 0.4948 0.8372
 
 # Round-trip through the native byte format.
 restored <- kll_doubles(bytes = sketch$serialize())
