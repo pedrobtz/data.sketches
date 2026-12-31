@@ -5,7 +5,9 @@
 # through tools/vendor/fetch, with the manifest (or a patch) and the
 # checksums changed alongside.
 on:
+  # `labeled` so that adding `full-ci` starts the full set (ci.md, Lean PRs).
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   schedule:
     - cron: "41 2 * * 6"
   workflow_dispatch:
@@ -21,6 +23,10 @@ concurrency:
 
 jobs:
   vendor:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/vendor.yml@v1
     with:
       must-update: |

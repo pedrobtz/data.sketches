@@ -3,7 +3,12 @@
 # harness and its round-trip oracle are in tools/fuzz/; the seeds, one per
 # family and state, come from tools/fuzz/make-corpus.R.
 on:
+  # On a pull request, only `full-ci` runs this, once; the next push does
+  # not (ci.md, Lean PRs). A push still starts the workflow, with every job
+  # skipped and no runner taken, so that it cancels a full run of the commit
+  # it replaces.
   pull_request:
+    types: [synchronize, labeled]
   schedule:
     - cron: "31 2 * * 6"
   workflow_dispatch:
@@ -19,6 +24,10 @@ permissions:
 
 jobs:
   fuzz:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/fuzz.yml@v1
     with:
       harness: tools/fuzz/harness.cpp

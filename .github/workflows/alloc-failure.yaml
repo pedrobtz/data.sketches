@@ -4,8 +4,12 @@
 # restarts R once per allocation, so this runs on a schedule and on a
 # `full-ci` pull request only.
 on:
+  # On a pull request, only `full-ci` runs this, once; the next push does
+  # not (ci.md, Lean PRs). A push still starts the workflow, with every job
+  # skipped and no runner taken, so that it cancels a full run of the commit
+  # it replaces.
   pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+    types: [synchronize, labeled]
   schedule:
     - cron: "36 2 * * 6"
   workflow_dispatch:
@@ -23,7 +27,8 @@ jobs:
   alloc-failure:
     if: >-
       github.event_name != 'pull_request'
-      || contains(github.event.pull_request.labels.*.name, 'full-ci')
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     strategy:
       fail-fast: false
       matrix:
