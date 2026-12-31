@@ -9,11 +9,10 @@
 # set not to force-push, or it could overwrite a badge commit landing
 # mid-deploy (see pkgdown.yaml).
 on:
-  # No `push:`: a pull request already checks its merge with main,
-  # and the schedule checks main (r-actions README, "Pushes to main").
+  # Main only, weekly and on demand: no pull request runs coverage
+  # (maintainer, 2026-12-31).
   schedule:
     - cron: "51 2 * * 6"
-  pull_request:
   workflow_dispatch:
 
 name: coverage.yaml
@@ -29,7 +28,7 @@ jobs:
     # Pinned to a commit, not to @v1. This is the one job that runs with a
     # repository write token, and a tag can be moved. Update deliberately,
     # with the tag it corresponds to.
-    uses: pedrobtz/r-actions/.github/workflows/coverage.yml@d53e033699ab3fb2fa48a156156e2f142ff68fbc # v1 (v1.43.0)
+    uses: pedrobtz/r-actions/.github/workflows/coverage.yml@25ef8ffd7a6d67d412f7b847d96c299c776e1e4b # v1.63.0
     permissions:
       contents: write
     with:
